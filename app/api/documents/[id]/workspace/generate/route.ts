@@ -15,9 +15,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   try {
     const { id } = await params,
       { profile, doc } = await editor(req, id),
-      body = await boundedJson(req, 20000)
-    if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 12000)
-      throw new HttpError(400, 'Enter an update instruction of up to 12,000 characters.')
+      body = await boundedJson(req, 200000)
+    if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 150000)
+      throw new HttpError(400, 'Enter an update instruction of up to 150,000 characters.')
     if (!process.env.ANTHROPIC_API_KEY)
       throw new HttpError(
         503,

@@ -78,7 +78,7 @@ export async function createClaudeDraft(
     signal = AbortSignal.any([req.signal, controller.signal])
   const timer = setTimeout(() => controller.abort(), 120000)
   let cancelled = false
-  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
+  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-6'
   const prompt = body.prompt.trim()
   const artifactPrompt = currentHtml
     ? 'Current HTML:\n\n' + currentHtml + '\n\nRequested change:\n' + prompt
